@@ -3,7 +3,6 @@
 /**
  * key_key - Checks if a character is lowercase
  * @nod: Character to check
- * @ht: Character to check
  * @key: Character to check
  * @value: chekur
  * Return: 1 if lowercase, 0 otherwise
@@ -93,13 +92,13 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 	}
 
 	nod = malloc(sizeof(hash_node_t));
-	
+
 	fraktur = key_key(nod, key, value);
 	if (fraktur == 0)
 	{
 		return (0);
 	}
-	
+
 
 	nod->next = ht->array[index];
 	ht->array[index] = nod;
