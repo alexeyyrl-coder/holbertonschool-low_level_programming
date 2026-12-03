@@ -8,5 +8,28 @@
 
 void hash_table_print(const hash_table_t *ht)
 {
+	hash_node_t *cursor;
+	unsigned long int i;
 
+	if (!ht)
+	{
+		return;
+	}
+
+
+	for (i = 0; i < ht->size; i++)
+	{
+		for (cursor = ht->array[i]; cursor != NULL; cursor = cursor->next)
+		{
+
+			printf("{");
+			printf("'%s': ", cursor->key);
+			if (i != ht->size -1)
+			{
+				printf(",");
+			}
+			printf("}\n");
+
+		}
+	}
 }
