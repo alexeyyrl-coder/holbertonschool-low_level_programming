@@ -15,7 +15,7 @@ hash_table_t *hash_table_create(unsigned long int size)
 		return (NULL);
 	}
 
-	*nod = malloc(sizeof(hash_table_t));
+	nod = malloc(sizeof(hash_table_t));
 
 	if (!nod)
 	{
