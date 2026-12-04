@@ -8,7 +8,7 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
 
 	if (!id || (!data && data_len))
 	{
-		return NULL;
+		return (NULL);
 	}
 	
 	s = (session_t *)malloc(sizeof(*s));

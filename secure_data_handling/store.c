@@ -12,7 +12,9 @@ static node_t *node_create(session_t *s)
 {
 	node_t *n = (node_t *)malloc(sizeof(*n));
 	if (!n)
-		return NULL;
+	{
+		return (NULL);
+	}
 	n->sess = s;
 	n->next = NULL;
 	return n;
@@ -24,18 +26,32 @@ int store_add(store_t *st, session_t *s)
 	node_t *n, *cur;
 
 	if (!st || !s || !s->id)
+	{
+		if (s)
+		{
+			free(s->id);
+			free(s->data);
+			free(s);
+		}
 		return 0;
+	}
 
 	cur = st->head;
 	while (cur) {
 		if (cur->sess && cur->sess->id && strcmp(cur->sess->id, s->id) == 0)
+			{
+			session_destroy(s);
 			return 0;
+			}
 		cur = cur->next;
 	}
 
 	n = node_create(s);
 	if (!n) {
-		return 0;
+		free(s->id);
+		free(s->data);
+		free(s);
+		return (0);
 	}
 
 	n->next = st->head;
